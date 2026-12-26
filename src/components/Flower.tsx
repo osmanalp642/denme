@@ -121,14 +121,6 @@ const STAMEN_DOTS = [
   { cx: 110, cy: 110, r: 3.6 },
 ];
 
-const FLOATING_POLLEN = [
-  { cx: 98, cy: 100, px: "-16px", pdelay: "0s" },
-  { cx: 122, cy: 102, px: "18px", pdelay: "0.7s" },
-  { cx: 110, cy: 94, px: "5px", pdelay: "1.4s" },
-  { cx: 104, cy: 108, px: "-10px", pdelay: "2.1s" },
-  { cx: 116, cy: 110, px: "12px", pdelay: "2.8s" },
-];
-
 export const Flower: React.FC<{ flower: FlowerItem }> = React.memo(
   ({ flower }) => {
     const palette = FLOWER_PALETTES[flower.palette];
@@ -249,15 +241,6 @@ export const Flower: React.FC<{ flower: FlowerItem }> = React.memo(
               stroke={`url(#stem-${uid})`}
               strokeWidth="5"
               strokeLinecap="round"
-            />
-
-            {/* Rising glowing orb */}
-            <circle
-              className="stem-glow-orb"
-              cx="110"
-              cy="110"
-              r="18"
-              fill={`url(#glow-${uid})`}
             />
 
             {/* Left leaf */}
@@ -434,24 +417,6 @@ export const Flower: React.FC<{ flower: FlowerItem }> = React.memo(
                   />
                 ))}
               </g>
-
-              {/* Rising glowing pollen motes */}
-              {FLOATING_POLLEN.map((mote, idx) => (
-                <circle
-                  key={`p-${idx}`}
-                  className="pollen-float"
-                  style={
-                    {
-                      "--px": mote.px,
-                      "--pdelay": mote.pdelay,
-                    } as React.CSSProperties
-                  }
-                  cx={mote.cx}
-                  cy={mote.cy}
-                  r="2.4"
-                  fill="#fef08a"
-                />
-              ))}
             </g>
           </svg>
         </div>

@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Çiçek Açsın — Etkileşimli Çiçek Bahçesi",
-  description:
-    "Ekrana dokun, her dokunuşta yeni bir çiçek açsın. Kişisel notunu ekle ve sevdiklerinle paylaş.",
+  title: "İyi ki Varsın İrem 🌸",
+  description: "Senin için açan büyülü çiçek bahçesi.",
   openGraph: {
-    title: "Çiçek Açsın",
-    description: "Senin için açan dijital çiçek bahçesi.",
+    title: "İyi ki Varsın İrem 🌸",
+    description: "Senin için açan büyülü çiçek bahçesi.",
     type: "website",
   },
 };
@@ -27,7 +26,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
       </head>

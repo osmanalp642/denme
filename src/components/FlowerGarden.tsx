@@ -155,18 +155,18 @@ export const FlowerGarden: React.FC = () => {
   const [windTrigger, setWindTrigger] = useState(0);
   const [ripples, setRipples] = useState<RippleItem[]>([]);
 
-  // Dedication note
-  const [recipient, setRecipient] = useState("");
+  // Default title & optional dedication note
+  const [heroHeading, setHeroHeading] = useState("İyi ki varsın İrem");
   const [message, setMessage] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
-  const [draftRecipient, setDraftRecipient] = useState("");
+  const [draftHeading, setDraftHeading] = useState("");
   const [draftMessage, setDraftMessage] = useState("");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const isim = searchParams.get("isim") ?? "";
     const mesaj = searchParams.get("mesaj") ?? "";
-    if (isim) setRecipient(isim);
+    if (isim) setHeroHeading(isim);
     if (mesaj) setMessage(mesaj);
   }, [searchParams]);
 
@@ -216,7 +216,7 @@ export const FlowerGarden: React.FC = () => {
     };
 
     setFlowers((prev) => {
-      const trimmed = prev.length >= 30 ? prev.slice(prev.length - 29) : prev;
+      const trimmed = prev.length >= 18 ? prev.slice(prev.length - 17) : prev;
       return [...trimmed, newFlower];
     });
 
@@ -264,26 +264,26 @@ export const FlowerGarden: React.FC = () => {
   };
 
   const openNoteModal = () => {
-    setDraftRecipient(recipient);
+    setDraftHeading(heroHeading);
     setDraftMessage(message);
     setCopied(false);
     setModalOpen(true);
   };
 
   const handleSaveNote = () => {
-    setRecipient(draftRecipient.trim());
+    setHeroHeading(draftHeading.trim() || "İyi ki varsın İrem");
     setMessage(draftMessage.trim());
     setModalOpen(false);
   };
 
   const handleCopyShareLink = async () => {
-    const r = draftRecipient.trim();
+    const h = draftHeading.trim() || "İyi ki varsın İrem";
     const m = draftMessage.trim();
-    setRecipient(r);
+    setHeroHeading(h);
     setMessage(m);
 
     const url = new URL(window.location.href);
-    if (r) url.searchParams.set("isim", r);
+    if (h !== "İyi ki varsın İrem") url.searchParams.set("isim", h);
     else url.searchParams.delete("isim");
 
     if (m) url.searchParams.set("mesaj", m);
@@ -305,7 +305,6 @@ export const FlowerGarden: React.FC = () => {
       data-theme={theme}
       onClick={handleStageClick}
     >
-      <div className="aurora-layer" />
       <div className="celestial-orb" />
       <div className="stars-layer" />
 
@@ -344,18 +343,17 @@ export const FlowerGarden: React.FC = () => {
       <header className="top-overlay">
         <div className="eyebrow">
           <span className="eyebrow-dot" />
-          <span>{flowers.length} çiçek açtı</span>
+          <span>Senin için {flowers.length} çiçek açtı</span>
         </div>
 
-        <h1 className="hero-title">Çiçek Açsın</h1>
+        <h1 className="hero-title">{heroHeading}</h1>
         <p className="hero-subtitle">
-          Ekrana dokun, her dokunuşta yeni bir çiçek ışık şöleniyle açsın.
+          Ekrana her dokunuşunda senin için yeni bir çiçek açsın ✨
         </p>
 
-        {(recipient || message) && (
+        {message && (
           <div className="dedication-card">
-            {recipient && <div className="dedication-to">{recipient} için</div>}
-            {message && <p className="dedication-text">{message}</p>}
+            <p className="dedication-text">{message}</p>
           </div>
         )}
       </header>
@@ -479,16 +477,16 @@ export const FlowerGarden: React.FC = () => {
             </p>
 
             <label className="field-label" htmlFor="recipient-input">
-              Kime (isteğe bağlı)
+              Başlık
             </label>
             <input
               id="recipient-input"
               className="field-input"
               type="text"
-              placeholder="Örn: Zeynep"
-              maxLength={40}
-              value={draftRecipient}
-              onChange={(e) => setDraftRecipient(e.target.value)}
+              placeholder="İyi ki varsın İrem"
+              maxLength={45}
+              value={draftHeading}
+              onChange={(e) => setDraftHeading(e.target.value)}
             />
 
             <label className="field-label" htmlFor="message-input">
